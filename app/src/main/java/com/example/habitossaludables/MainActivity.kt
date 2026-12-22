@@ -33,6 +33,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.habitossaludables.navigation.Navigation
 import com.example.habitossaludables.ui.theme.HabitosSaludablesTheme
 
 class MainActivity : ComponentActivity() {
@@ -40,15 +41,14 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            VistaHabito(
-                Habito(
-                    titulo = "Comer saludable",
-                    descripcion = "Objetivo de comer saludable todos los días de la semana"))
+            HabitosSaludablesTheme {
+                Navigation()
+            }
         }
     }
 }
 
-data class Habito (val titulo: String, val descripcion: String,)
+data class Habito (val id: Int, val titulo: String, val descripcion: String)
 
 @Composable
 fun VistaHabito(habito: Habito) {
@@ -106,6 +106,7 @@ fun VistaHabitoPreview() {
     HabitosSaludablesTheme() {
         VistaHabito(
             Habito(
+                1,
                 titulo = "Comer saludable",
                 descripcion = "Objetivo de comer saludable todos los días de la semana"
             )
